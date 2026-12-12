@@ -130,22 +130,6 @@ const FALLBACK_CATALOG = {
   ]
 };
 
-function playLogoIntro() {
-  const splash = document.getElementById("intro-splash");
-  if (!splash) return;
-
-  // Show logo with background for 1 second (1000ms), then zoom in and land on website
-  setTimeout(() => {
-    splash.classList.add("zoom-out");
-    document.body.classList.add("site-landed");
-
-    setTimeout(() => {
-      splash.classList.add("done");
-      document.body.classList.remove("intro-active");
-    }, 700);
-  }, 1000);
-}
-
 function renderSolutions(services) {
   const grid = document.getElementById("solutions-grid");
   if (!grid) return;
@@ -384,7 +368,6 @@ function setupNavigationAndReveal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  playLogoIntro();
   loadCatalogData();
   setupNavigationAndReveal();
 });
