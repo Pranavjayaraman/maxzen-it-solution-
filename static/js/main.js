@@ -146,7 +146,7 @@ function playLogoIntro() {
 
   window.setTimeout(() => {
     splash.classList.add("zoom-out");
-    window.setTimeout(finishIntro, 1000);
+    window.setTimeout(finishIntro, 2000);
   }, 2000);
 }
 
