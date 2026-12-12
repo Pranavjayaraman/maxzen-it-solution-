@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/catalog", "destination": "/data/catalog.json" }
+  ]
+}

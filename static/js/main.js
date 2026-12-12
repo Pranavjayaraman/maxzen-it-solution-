@@ -20,49 +20,49 @@ const FALLBACK_CATALOG = {
     {
       id: "cctv",
       title: "CCTV & Security Solutions",
-      accent: "#2DA88E",
+      accent: "#22543D",
       description:
         "High-definition IP surveillance, motion-tracking cameras, NVR storage, and remote monitoring for commercial and industrial sites."
     },
     {
       id: "wifi",
       title: "WiFi Solutions",
-      accent: "#0284C7",
+      accent: "#2F6E4F",
       description:
         "High-density enterprise & campus WiFi deployments with seamless roaming, captive portals, and outdoor point-to-point wireless links."
     },
     {
       id: "intranet",
       title: "Intranet Solutions",
-      accent: "#059669",
+      accent: "#3B825E",
       description:
         "Secure internal networks, VLAN segmentation, managed switching, and centralized data center connectivity for multi-branch teams."
     },
     {
       id: "intercom",
       title: "Intercom Solutions",
-      accent: "#6D28D9",
+      accent: "#1E4D38",
       description:
         "IP-PBX and open-source unified communication systems connecting desks, gates, and extensions with reliable voice routing."
     },
     {
       id: "cabling",
       title: "Structural Cabling Solutions",
-      accent: "#D97706",
+      accent: "#9C7B49",
       description:
         "Precision-dressed Cat6/Cat6A, fiber optic backbones, patch panels, and enterprise server racks built for long-term reliability."
     },
     {
       id: "biometric",
       title: "Biometric Solutions",
-      accent: "#DB2777",
+      accent: "#4A7C62",
       description:
         "Fingerprint and face-recognition attendance terminals, RFID access control, and electromagnetic (EM) door lock integrations."
     },
     {
       id: "pa",
       title: "Public Addressing Solutions",
-      accent: "#DC2626",
+      accent: "#8B6A3E",
       description:
         "Zone-based PA audio systems, emergency paging, and campus-wide announcement setups for institutions, factories, and offices."
     }
@@ -151,20 +151,39 @@ function renderSolutions(services) {
   if (!grid) return;
 
   grid.innerHTML = services
-    .map((service) => {
+    .map((service, idx) => {
       const icon = SERVICE_ICONS[service.id] || SERVICE_ICONS.intranet;
-      const accent = service.accent || "#2DA88E";
+      const accent = service.accent || "#22543D";
+      const num = String(idx + 1).padStart(2, "0");
+      const isOpen = idx === 0;
       return `
-        <article class="solution-card" style="--card-accent: ${accent};">
-          <div>
-            <div class="solution-icon">${icon}</div>
-            <h3>${service.title}</h3>
+        <article class="solution-row ${isOpen ? "open" : ""}" style="--row-accent: ${accent};">
+          <button
+            type="button"
+            class="solution-trigger"
+            aria-expanded="${isOpen ? "true" : "false"}"
+          >
+            <span class="solution-num">${num}</span>
+            <span class="solution-icon">${icon}</span>
+            <span class="solution-title">${service.title}</span>
+            <span class="solution-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="solution-body">
             <p>${service.description}</p>
           </div>
         </article>
       `;
     })
     .join("");
+
+  grid.querySelectorAll(".solution-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const row = btn.closest(".solution-row");
+      if (!row) return;
+      const expanded = row.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(expanded));
+    });
+  });
 }
 
 function renderProjects(projects) {
@@ -173,9 +192,12 @@ function renderProjects(projects) {
 
   grid.innerHTML = projects
     .map(
-      (proj) => `
-        <article class="project-card">
-          <span class="project-tag">${proj.tag}</span>
+      (proj, idx) => `
+        <article class="project-strip">
+          <div class="project-top-meta">
+            <span class="project-num">${String(idx + 1).padStart(2, "0")}</span>
+            <span class="project-tag">${proj.tag}</span>
+          </div>
           <h3>${proj.name}</h3>
           <p>${proj.detail}</p>
         </article>
@@ -279,7 +301,7 @@ function renderPartners(partners) {
   grid.innerHTML = partners
     .map(
       (partner) => `
-        <article class="partner-card">
+        <article class="partner-cell">
           ${renderPartnerWordmark(partner)}
         </article>
       `
