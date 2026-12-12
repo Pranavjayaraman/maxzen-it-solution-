@@ -300,24 +300,34 @@ body.site-landed .site-wrapper {
 }
 
 .btn-primary {
-  color: #ffffff;
-  background: linear-gradient(135deg, #2f6e4f, #1e4d38);
-  box-shadow: 0 6px 18px rgba(34, 84, 61, 0.28);
+  color: #fff;
+  background: linear-gradient(135deg, #2f6e4f 0%, #163828 100%);
+  box-shadow: 0 5px 14px rgba(22, 56, 40, 0.2);
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(34, 84, 61, 0.36);
+  box-shadow: 0 8px 20px rgba(22, 56, 40, 0.3);
 }
 
 .btn-outline {
-  color: var(--teal-deep);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1.5px solid var(--teal-primary);
+  color: #1b4332;
+  background: #f1f7f3;
+  border: 1.5px solid #8fb49a;
 }
 
 .btn-outline:hover {
-  background: var(--mint-tint);
+  background: #e2ebe2;
+  border-color: #22543d;
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.mobile-menu-btn:focus-visible,
+.dock-btn:focus-visible {
+  outline: 3px solid #8fc1a3;
+  outline-offset: 3px;
 }
 
 .btn-lg {
@@ -333,8 +343,8 @@ body.site-landed .site-wrapper {
   gap: 5px;
   min-width: 44px;
   min-height: 44px;
-  background: transparent;
-  border: 1px solid rgba(45, 168, 142, 0.25);
+  background: #f1f7f3;
+  border: 1px solid #b6cdbb;
   border-radius: 10px;
   cursor: pointer;
   padding: 8px;
@@ -343,7 +353,7 @@ body.site-landed .site-wrapper {
 .mobile-menu-btn span {
   width: 20px;
   height: 2px;
-  background: var(--charcoal);
+  background: #22543d;
   border-radius: 2px;
   transition: transform 0.22s ease, opacity 0.22s ease;
 }
@@ -1399,7 +1409,11 @@ body.intro-active .mobile-action-dock {
   }
 
   .hero::before {
-    background-position: 82% top;
+    inset: 0 0 auto;
+    height: 360px;
+    background-size: auto 360px;
+    background-repeat: no-repeat;
+    background-position: 70% top;
     filter: brightness(1.18) contrast(1.05);
   }
 
@@ -1597,6 +1611,7 @@ body.intro-active .mobile-action-dock {
     border-radius: 12px;
     font-weight: 700;
     font-size: 0.92rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
 
   .dock-btn svg {
@@ -1605,18 +1620,35 @@ body.intro-active .mobile-action-dock {
   }
 
   .dock-call {
-    background: linear-gradient(135deg, #2f6e4f, #1e4d38);
-    color: #ffffff;
+    background: linear-gradient(135deg, #2f6e4f 0%, #163828 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(22, 56, 40, 0.18);
+  }
+
+  .dock-call:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(22, 56, 40, 0.28);
   }
 
   .dock-mail {
-    background: var(--cream-card);
-    color: var(--teal-deep);
-    border: 1.5px solid rgba(34, 84, 61, 0.35);
+    background: #f1f7f3;
+    color: #1b4332;
+    border: 1.5px solid #8fb49a;
+  }
+
+  .dock-mail:hover {
+    background: #e2ebe2;
+    border-color: #22543d;
   }
 }
 
 @media (max-width: 480px) {
+  .hero::before {
+    height: 310px;
+    background-size: auto 310px;
+    background-position: 70% top;
+  }
+
   .intro-mz-svg {
     width: 136px;
   }
