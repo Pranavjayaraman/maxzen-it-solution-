@@ -6,8 +6,9 @@
     "sub_tagline": "One Roof All IT Solutions",
     "partner_tagline": "Your Partner in Success",
     "experience_years": 12,
-    "location": "Near Clock Tower, Namakkal",
-    "phones": ["9566223738", "9087982464"],
+    "location": "10/97B, Kavingar Ramalingam Street - B, Namakkal - 637001",
+    "phones": ["+919566953738", "+919566223738"],
+    "gstin": "33DNOPA5348R1ZE",
     "email": "maxzen.itsolutions@gmail.com",
     "about": "Maxzen keeps you current on the latest data center products, applications, industry trends, standards, and emerging technologies. Our experts have 12 years of experience and training to identify and specify products and solutions for the most sophisticated data centers.",
     "approach": "This approach streamlines the process for businesses seeking IT support, as it provides a centralized point of contact for a diverse range of services, including network management, cyber security, software development, cloud computing, and technical support.",
@@ -80,6 +81,13 @@
       "category": "communication",
       "accent": "#8B6A3E",
       "description": "Zone-based PA audio systems, emergency paging, and campus-wide announcement setups for schools, factories, and commercial hubs."
+    },
+    {
+      "id": "system-sales",
+      "title": "System Sales & Service",
+      "category": "support",
+      "accent": "#00665D",
+      "description": "Computer and IT system sales, setup, repair, upgrades, and ongoing technical support for homes and businesses."
     }
   ],
   "major_projects": [

@@ -4,9 +4,9 @@ Official corporate catalog website for **Maxzen IT Solutions** (*Service With In
 
 ## Features
 
-- **1-Second Logo Zoom-In Intro**: Opens with the Maxzen **MZ** monogram on a crisp white background for 1 second before zooming smoothly into the main website.
+- **Logo Intro**: Shows the full Maxzen logo on a crisp white background for 1 second, followed by a 1.5-second zoom into the homepage.
 - **Mobile-First Responsive UI**: Adaptive layout for mobile phones, tablets, and desktops with a mobile quick-action bar.
-- **Solutions & Major Projects**: Covers all 7 IT & security verticals and major deployment capabilities.
+- **Solutions & Major Projects**: Covers all 8 IT & security service areas and major deployment capabilities.
 - **Technology Partners**: Showcases all 12 global partner brands matching the catalog typography and colors.
 - **Python Backend (`app.py`)**: Standard-library Python HTTP server serving static assets and `/api/catalog` + `/api/health`.
 

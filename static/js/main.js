@@ -12,7 +12,8 @@ const SERVICE_ICONS = {
   intercom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
   cabling: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="17" r="1.5" fill="currentColor"/></svg>`,
   biometric: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>`,
-  pa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+  pa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+  "system-sales": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="15" height="12" rx="1"/><path d="M7 21h5m-2-6v6m9-12 3 2v8h-6v-8l3-2zm0 0V8"/></svg>`
 };
 
 const FALLBACK_CATALOG = {
@@ -65,6 +66,13 @@ const FALLBACK_CATALOG = {
       accent: "#8B6A3E",
       description:
         "Zone-based PA audio systems, emergency paging, and campus-wide announcement setups for institutions, factories, and offices."
+    },
+    {
+      id: "system-sales",
+      title: "System Sales & Service",
+      accent: "#00665D",
+      description:
+        "Computer and IT system sales, setup, repair, upgrades, and ongoing technical support for homes and businesses."
     }
   ],
   major_projects: [
@@ -130,24 +138,24 @@ const FALLBACK_CATALOG = {
   ]
 };
 
+const INTRO_LOGO_HOLD_MS = 1000;
+const INTRO_ZOOM_MS = 1500;
+
 function playLogoIntro() {
   const splash = document.getElementById("intro-splash");
   if (!splash) return;
 
   const finishIntro = () => {
     splash.hidden = true;
+    document.body.classList.add("site-landed");
     document.body.classList.remove("intro-active");
   };
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    finishIntro();
-    return;
-  }
-
   window.setTimeout(() => {
     splash.classList.add("zoom-out");
-    window.setTimeout(finishIntro, 2000);
-  }, 2000);
+    document.body.classList.add("site-landed");
+    window.setTimeout(finishIntro, INTRO_ZOOM_MS);
+  }, INTRO_LOGO_HOLD_MS);
 }
 
 function renderSolutions(services) {
